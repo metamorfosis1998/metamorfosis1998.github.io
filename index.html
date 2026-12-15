@@ -1,914 +1,804 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Metamorfosis | Artista Urbano Oficial</title>
-  <meta name="description" content="Página oficial de Metamorfosis. Escucha Gorgojo, su nuevo lanzamiento disponible en Spotify. Rap conciencia, trap, reggae y reguetón.">
-  <meta name="theme-color" content="#080808">
-
-  <style>
-    :root {
-      --negro: #050505;
-      --negro-card: #101010;
-      --dorado: #c49a35;
-      --dorado-claro: #d6b45b;
-      --blanco: #f5f5f5;
-      --gris: #b8b8b8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      position: relative;
-      isolation: isolate;
-      background-color: var(--negro);
-      background-image:
-        radial-gradient(ellipse at center,
-          rgba(0,0,0,.97) 0%,
-          rgba(0,0,0,.91) 45%,
-          rgba(0,0,0,.65) 100%),
-        linear-gradient(90deg,
-          rgba(196,154,53,.09),
-          transparent 25%,
-          transparent 75%,
-          rgba(196,154,53,.09)),
-        url('fondoparapaginaweb.jpg');
-      background-position: center top;
-      background-size: cover;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
-      color: var(--blanco);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at left top,
-          rgba(196,154,53,.13), transparent 35%),
-        radial-gradient(ellipse at right bottom,
-          rgba(196,154,53,.12), transparent 35%),
-        linear-gradient(90deg,
-          rgba(0,0,0,.08),
-          rgba(0,0,0,.65) 35%,
-          rgba(0,0,0,.65) 65%,
-          rgba(0,0,0,.08));
-    }
-
-    /* ENCABEZADO */
-
-    header {
-      min-height: 360px;
-      padding: 75px 20px 65px;
-      text-align: center;
-      background:
-        linear-gradient(to bottom,
-          rgba(0,0,0,.45),
-          rgba(0,0,0,.80));
-      border-bottom: 1px solid rgba(196,154,53,.4);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-
-    h1 {
-      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-      font-size: clamp(2.8rem, 9vw, 6rem);
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      line-height: 1.3;
-      color: #c49a35;
-      text-shadow:
-        0 2px 2px #5c4010,
-        0 0 12px rgba(196,154,53,.30),
-        0 0 30px rgba(196,154,53,.16);
-    }
-
-    .subtitulo {
-      margin-top: 15px;
-      color: var(--blanco);
-      font-size: 13px;
-      letter-spacing: 3px;
-      font-weight: 600;
-    }
-
-    .linea-dorada {
-      width: 110px;
-      height: 2px;
-      background: linear-gradient(90deg,
-        transparent, var(--dorado), transparent);
-      margin: 25px auto 0;
-      box-shadow: 0 0 12px rgba(196,154,53,.6);
-    }
-
-    /* MENÚ */
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 13px 10px;
-      background: rgba(5,5,5,.96);
-      border-bottom: 1px solid rgba(196,154,53,.35);
-      backdrop-filter: blur(12px);
-    }
-
-    nav a {
-      color: var(--blanco);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 8px 12px;
-      transition: .3s;
-    }
-
-    nav a:hover {
-      color: var(--dorado-claro);
-      text-shadow: 0 0 10px rgba(196,154,53,.5);
-    }
-
-    /* CONTENIDO */
-
-    main {
-      width: 100%;
-      max-width: 1100px;
-      margin: auto;
-      padding: 20px;
-    }
-
-    section {
-      padding: 70px 10px;
-      scroll-margin-top: 70px;
-    }
-
-    .titulo-seccion {
-      color: var(--dorado);
-      font-size: 25px;
-      text-align: center;
-      margin-bottom: 35px;
-      letter-spacing: 3px;
-      font-weight: 800;
-      text-shadow: 0 0 15px rgba(196,154,53,.18);
-    }
-
-    /* INICIO Y BIOGRAFÍA */
-
-    .bienvenida {
-      text-align: center;
-      padding-top: 85px;
-    }
-
-    .bienvenida h2 {
-      font-size: clamp(25px, 5vw, 38px);
-      margin-bottom: 22px;
-      color: var(--dorado-claro);
-    }
-
-    .bienvenida h3 {
-      color: var(--dorado);
-      font-size: 21px;
-      margin: 35px 0 18px;
-      letter-spacing: 2px;
-    }
-
-    .bienvenida p {
-      max-width: 780px;
-      margin: 0 auto 18px;
-      color: var(--gris);
-      font-size: 16px;
-      text-align: center;
-    }
-
-    /* GALERÍA */
-
-    .galeria {
-      max-width: 650px;
-      margin: auto;
-      background: linear-gradient(145deg,
-        rgba(24,24,24,.97),
-        rgba(5,5,5,.97));
-      border: 1px solid rgba(196,154,53,.55);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow:
-        0 0 30px rgba(196,154,53,.10),
-        0 15px 40px rgba(0,0,0,.5);
-    }
-
-    .galeria-foto {
-      width: 100%;
-      height: 550px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-radius: 10px;
-      background: #050505;
-      touch-action: pan-y;
-    }
-
-    .galeria-foto img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .galeria-controles {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      margin-top: 17px;
-    }
-
-    .galeria-boton {
-      width: 48px;
-      height: 45px;
-      border: 1px solid var(--dorado);
-      border-radius: 7px;
-      background: #080808;
-      color: var(--dorado-claro);
-      font-size: 27px;
-      cursor: pointer;
-      transition: .3s;
-    }
-
-    .galeria-boton:hover {
-      background: var(--dorado);
-      color: #080808;
-    }
-
-    .galeria-contador {
-      color: var(--dorado-claro);
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .galeria-puntos {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .galeria-punto {
-      width: 10px;
-      height: 10px;
-      border: none;
-      border-radius: 50%;
-      background: #666;
-      cursor: pointer;
-    }
-
-    .galeria-punto.activo {
-      background: var(--dorado);
-      box-shadow: 0 0 8px rgba(196,154,53,.6);
-    }
-
-    /* LANZAMIENTO */
-
-    .lanzamiento {
-      background: linear-gradient(145deg,
-        rgba(23,23,23,.97),
-        rgba(5,5,5,.98));
-      border: 1px solid rgba(196,154,53,.55);
-      border-radius: 17px;
-      padding: 32px;
-      max-width: 800px;
-      margin: auto;
-      text-align: center;
-      box-shadow: 0 0 30px rgba(196,154,53,.10);
-    }
-
-    .lanzamiento img {
-      width: 100%;
-      max-width: 390px;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--dorado);
-      margin-bottom: 22px;
-      box-shadow: 0 8px 30px rgba(0,0,0,.5);
-    }
-
-    .lanzamiento h3 {
-      color: var(--dorado-claro);
-      font-size: 29px;
-      margin-bottom: 10px;
-      letter-spacing: 2px;
-    }
-
-    .lanzamiento p {
-      color: var(--gris);
-      margin-bottom: 20px;
-    }
-
-    .disponible {
-      display: inline-block;
-      color: #080808;
-      background: linear-gradient(135deg,
-        var(--dorado-claro), #a77d20);
-      padding: 6px 18px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 20px;
-      letter-spacing: 1px;
-    }
-
-    /* BOTONES */
-
-    .boton {
-      display: inline-block;
-      background: linear-gradient(135deg,
-        #d6b45b, #a77d20);
-      color: #080808;
-      text-decoration: none;
-      font-weight: 800;
-      letter-spacing: 1px;
-      padding: 12px 25px;
-      border-radius: 6px;
-      margin: 6px;
-      transition: .3s;
-    }
-
-    .boton:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 5px 18px rgba(196,154,53,.35);
-    }
-
-    /* MÚSICA */
-
-    .canciones-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,
-        minmax(210px, 1fr));
-      gap: 22px;
-    }
-
-    .cancion-card {
-      background: rgba(14,14,14,.96);
-      border: 1px solid rgba(196,154,53,.35);
-      border-radius: 12px;
-      overflow: hidden;
-      text-align: center;
-      transition: .3s;
-      box-shadow: 0 8px 20px rgba(0,0,0,.25);
-    }
-
-    .cancion-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--dorado);
-      box-shadow: 0 8px 25px rgba(196,154,53,.15);
-    }
-
-    .cancion-card img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cancion-card h3 {
-      color: var(--dorado-claro);
-      font-size: 17px;
-      padding: 15px 10px 5px;
-    }
-
-    .cancion-card a {
-      display: inline-block;
-      margin: 10px 10px 18px;
-      color: var(--dorado);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .cancion-card a:hover {
-      color: white;
-    }
-
-    /* REDES */
-
-    .redes {
-      text-align: center;
-    }
-
-    .redes p {
-      color: var(--gris);
-      margin-bottom: 20px;
-    }
-
-    .redes a {
-      display: inline-block;
-      margin: 7px;
-      padding: 12px 20px;
-      border: 1px solid var(--dorado);
-      border-radius: 6px;
-      color: var(--dorado-claro);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      transition: .3s;
-    }
-
-    .redes a:hover {
-      background: var(--dorado);
-      color: #080808;
-    }
-
-    /* PIE DE PÁGINA */
-
-    footer {
-      text-align: center;
-      padding: 30px 15px;
-      background: #050505;
-      border-top: 1px solid rgba(196,154,53,.35);
-      color: var(--gris);
-      font-size: 13px;
-    }
-
-    footer strong {
-      color: var(--dorado);
-    }
-
-    /* TELÉFONOS */
-
-    @media (max-width: 600px) {
-      body {
-        background-attachment: scroll;
-      }
-
-      header {
-        min-height: 270px;
-        padding: 55px 12px;
-      }
-
-      h1 {
-        letter-spacing: 2px;
-      }
-
-      .subtitulo {
-        font-size: 10px;
-        letter-spacing: 1.5px;
-      }
-
-      nav {
-        gap: 2px;
-      }
-
-      nav a {
-        font-size: 11px;
-        padding: 8px;
-      }
-
-      main {
-        padding: 10px;
-      }
-
-      section {
-        padding: 48px 8px;
-      }
-
-      .galeria {
-        padding: 10px;
-      }
-
-      .galeria-foto {
-        height: 430px;
-      }
-
-      .lanzamiento {
-        padding: 20px 12px;
-      }
-
-      .titulo-seccion {
-        font-size: 22px;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .galeria-foto {
-        height: 350px;
-      }
-
-      nav a {
-        font-size: 10px;
-        padding: 7px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Metamorfosis | Artista Urbano Oficial</title>
+<meta name="description" content="Página oficial de Metamorfosis. Rap conciencia, trap, reggae y reguetón. Escucha su música y descubre sus próximos lanzamientos.">
+<meta name="theme-color" content="#080808">
+
+<style>
+:root {
+  --negro:#050505;
+  --dorado:#c49a35;
+  --dorado-claro:#d6b45b;
+  --blanco:#f5f5f5;
+  --gris:#b8b8b8;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background-color:var(--negro);
+  background-image:
+    radial-gradient(ellipse at center,
+    rgba(0,0,0,.97) 0%,
+    rgba(0,0,0,.91) 45%,
+    rgba(0,0,0,.65) 100%),
+    linear-gradient(90deg,
+    rgba(196,154,53,.09),
+    transparent 25%,
+    transparent 75%,
+    rgba(196,154,53,.09)),
+    url('fondoparapaginaweb.jpg');
+  background-position:center top;
+  background-size:cover;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+  color:var(--blanco);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+header {
+  min-height:360px;
+  padding:75px 20px 65px;
+  text-align:center;
+  background:linear-gradient(to bottom,
+  rgba(0,0,0,.45),rgba(0,0,0,.80));
+  border-bottom:1px solid rgba(196,154,53,.4);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+h1 {
+  font-family:Impact,Haettenschweiler,
+  'Arial Narrow Bold',sans-serif;
+  font-size:clamp(2.8rem,9vw,6rem);
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:4px;
+  color:var(--dorado);
+  text-shadow:0 2px 2px #5c4010,
+  0 0 12px rgba(196,154,53,.30);
+}
+
+.subtitulo {
+  margin-top:15px;
+  font-size:13px;
+  letter-spacing:3px;
+  font-weight:600;
+}
+
+.linea-dorada {
+  width:110px;
+  height:2px;
+  background:linear-gradient(90deg,
+  transparent,var(--dorado),transparent);
+  margin:25px auto 0;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:13px 10px;
+  background:rgba(5,5,5,.96);
+  border-bottom:1px solid rgba(196,154,53,.35);
+  backdrop-filter:blur(12px);
+}
+
+nav a {
+  color:var(--blanco);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  padding:8px 12px;
+}
+
+nav a:hover { color:var(--dorado-claro); }
+
+main {
+  width:100%;
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+
+section {
+  padding:70px 10px;
+  scroll-margin-top:70px;
+}
+
+.titulo-seccion {
+  color:var(--dorado);
+  font-size:25px;
+  text-align:center;
+  margin-bottom:35px;
+  letter-spacing:3px;
+  font-weight:800;
+}
+
+.bienvenida {
+  text-align:center;
+  padding-top:85px;
+}
+
+.bienvenida h2 {
+  font-size:clamp(25px,5vw,38px);
+  margin-bottom:22px;
+  color:var(--dorado-claro);
+}
+
+.bienvenida h3 {
+  color:var(--dorado);
+  font-size:21px;
+  margin:35px 0 18px;
+  letter-spacing:2px;
+}
+
+.bienvenida p {
+  max-width:780px;
+  margin:0 auto 18px;
+  color:var(--gris);
+  font-size:16px;
+}
+
+/* GALERÍA */
+
+.galeria {
+  max-width:650px;
+  margin:auto;
+  background:linear-gradient(145deg,
+  rgba(24,24,24,.97),rgba(5,5,5,.97));
+  border:1px solid rgba(196,154,53,.55);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 0 30px rgba(196,154,53,.10);
+}
+
+.galeria-foto {
+  width:100%;
+  height:550px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border-radius:10px;
+  background:#050505;
+  touch-action:pan-y;
+}
+
+.galeria-foto img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+.galeria-controles {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:17px;
+}
+
+.galeria-boton {
+  width:48px;
+  height:45px;
+  border:1px solid var(--dorado);
+  border-radius:7px;
+  background:#080808;
+  color:var(--dorado-claro);
+  font-size:27px;
+  cursor:pointer;
+}
+
+.galeria-contador {
+  color:var(--dorado-claro);
+  font-weight:700;
+}
+
+.galeria-puntos {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:16px;
+}
+
+.galeria-punto {
+  width:10px;
+  height:10px;
+  border:none;
+  border-radius:50%;
+  background:#666;
+  cursor:pointer;
+}
+
+.galeria-punto.activo {
+  background:var(--dorado);
+}
+
+/* PRÓXIMO ESTRENO */
+
+.lanzamiento {
+  background:linear-gradient(145deg,
+  rgba(23,23,23,.97),rgba(5,5,5,.98));
+  border:1px solid rgba(196,154,53,.55);
+  border-radius:17px;
+  padding:32px;
+  max-width:800px;
+  margin:auto;
+  text-align:center;
+  box-shadow:0 0 30px rgba(196,154,53,.10);
+}
+
+.lanzamiento img {
+  width:100%;
+  max-width:390px;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:10px;
+  border:1px solid var(--dorado);
+  margin-bottom:22px;
+}
+
+.lanzamiento h3 {
+  color:var(--dorado-claro);
+  font-size:29px;
+  margin-bottom:10px;
+  letter-spacing:2px;
+}
+
+.lanzamiento p {
+  color:var(--gris);
+  margin-bottom:20px;
+}
+
+.disponible {
+  display:inline-block;
+  color:#080808;
+  background:linear-gradient(135deg,
+  var(--dorado-claro),#a77d20);
+  padding:6px 18px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:20px;
+  letter-spacing:1px;
+}
+
+.fecha-estreno {
+  display:block;
+  color:var(--dorado-claro);
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin:20px 0;
+  text-shadow:0 0 12px rgba(196,154,53,.35);
+}
+
+/* BOTONES */
+
+.boton {
+  display:inline-block;
+  background:linear-gradient(135deg,
+  #d6b45b,#a77d20);
+  color:#080808;
+  text-decoration:none;
+  font-weight:800;
+  letter-spacing:1px;
+  padding:12px 25px;
+  border-radius:6px;
+  margin:6px;
+}
+
+/* MÚSICA */
+
+.canciones-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,
+  minmax(210px,1fr));
+  gap:22px;
+}
+
+.cancion-card {
+  background:rgba(14,14,14,.96);
+  border:1px solid rgba(196,154,53,.35);
+  border-radius:12px;
+  overflow:hidden;
+  text-align:center;
+  transition:.3s;
+}
+
+.cancion-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--dorado);
+}
+
+.cancion-card img {
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  display:block;
+}
+
+.cancion-card h3 {
+  color:var(--dorado-claro);
+  font-size:17px;
+  padding:15px 10px 5px;
+}
+
+.cancion-card a {
+  display:inline-block;
+  margin:10px 10px 18px;
+  color:var(--dorado);
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+}
+
+.cancion-card a:hover { color:white; }
+
+/* REDES */
+
+.redes { text-align:center; }
+
+.redes p {
+  color:var(--gris);
+  margin-bottom:20px;
+}
+
+.redes a {
+  display:inline-block;
+  margin:7px;
+  padding:12px 20px;
+  border:1px solid var(--dorado);
+  border-radius:6px;
+  color:var(--dorado-claro);
+  text-decoration:none;
+  font-weight:700;
+  font-size:14px;
+}
+
+.redes a:hover {
+  background:var(--dorado);
+  color:#080808;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+  text-align:center;
+  padding:30px 15px;
+  background:#050505;
+  border-top:1px solid rgba(196,154,53,.35);
+  color:var(--gris);
+  font-size:13px;
+}
+
+footer strong { color:var(--dorado); }
+
+/* TELÉFONOS */
+
+@media(max-width:600px) {
+  body { background-attachment:scroll; }
+
+  header {
+    min-height:270px;
+    padding:55px 12px;
+  }
+
+  h1 { letter-spacing:2px; }
+
+  .subtitulo {
+    font-size:10px;
+    letter-spacing:1.5px;
+  }
+
+  nav { gap:2px; }
+
+  nav a {
+    font-size:11px;
+    padding:8px;
+  }
+
+  main { padding:10px; }
+
+  section { padding:48px 8px; }
+
+  .galeria { padding:10px; }
+
+  .galeria-foto { height:430px; }
+
+  .lanzamiento { padding:20px 12px; }
+
+  .titulo-seccion { font-size:22px; }
+}
+
+@media(max-width:380px) {
+  .galeria-foto { height:350px; }
+  nav a { font-size:10px; padding:7px; }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>METAMORFOSIS</h1>
-    <p class="subtitulo">
-      ARTISTA URBANO · RAP · TRAP · REGGAE · REGUETÓN
+<header>
+  <h1>METAMORFOSIS</h1>
+  <p class="subtitulo">
+    ARTISTA URBANO · RAP · TRAP · REGGAE · REGUETÓN
+  </p>
+  <div class="linea-dorada"></div>
+</header>
+
+<nav>
+  <a href="#inicio">INICIO</a>
+  <a href="#galeria">GALERÍA</a>
+  <a href="#lanzamiento">LANZAMIENTO</a>
+  <a href="#musica">MÚSICA</a>
+  <a href="#redes">REDES</a>
+</nav>
+
+<main>
+
+<!-- INICIO -->
+
+<section id="inicio" class="bienvenida">
+
+  <h2>BIENVENIDO AL UNIVERSO DE METAMORFOSIS</h2>
+
+  <p>
+    Bienvenido al espacio oficial de Metamorfosis.
+    Rap conciencia, emociones y realidad. Música que nace
+    de las experiencias, las vivencias y las historias de la calle.
+    Una identidad propia que transforma cada sentimiento en música.
+  </p>
+
+  <h3>MI HISTORIA Y MI ARTE</h3>
+
+  <p>
+    Soy compositor de mis propios temas y de mis letras.
+    También soy productor musical de algunas de mis canciones.
+    Mi música nace de mis experiencias, pensamientos, emociones
+    y de mi manera de ver la vida.
+  </p>
+
+  <p>
+    Soy tatuador, barbero y artista plástico en general.
+    Toda mi vida he sido autodidacta en casi todo lo que hago,
+    aprendiendo, experimentando y desarrollando mis habilidades
+    por iniciativa propia.
+  </p>
+
+  <p>
+    Me apasiona crear y transformar mis ideas en algo real,
+    ya sea a través de la música, el dibujo, el tatuaje,
+    la barbería o cualquier otra expresión artística.
+    El arte es parte de mi vida y de mi identidad.
+  </p>
+
+</section>
+
+<!-- GALERÍA -->
+
+<section id="galeria">
+
+  <h2 class="titulo-seccion">GALERÍA DEL ARTISTA</h2>
+
+  <div class="galeria">
+
+    <div class="galeria-foto" id="galeriaFoto">
+      <img id="imagenArtista"
+      src="para-adornar-el-fondo-de-la-pagina.jpg"
+      alt="Fotografía de Metamorfosis">
+    </div>
+
+    <div class="galeria-controles">
+
+      <button type="button" class="galeria-boton"
+      id="fotoAnterior" aria-label="Foto anterior">
+        &#8249;
+      </button>
+
+      <span class="galeria-contador" id="galeriaContador">
+        1 de 4
+      </span>
+
+      <button type="button" class="galeria-boton"
+      id="fotoSiguiente" aria-label="Foto siguiente">
+        &#8250;
+      </button>
+
+    </div>
+
+    <div class="galeria-puntos" id="galeriaPuntos">
+      <button class="galeria-punto activo" type="button"
+      aria-label="Ver foto 1"></button>
+      <button class="galeria-punto" type="button"
+      aria-label="Ver foto 2"></button>
+      <button class="galeria-punto" type="button"
+      aria-label="Ver foto 3"></button>
+      <button class="galeria-punto" type="button"
+      aria-label="Ver foto 4"></button>
+    </div>
+
+  </div>
+</section>
+
+<!-- NUEVO ESTRENO: POR TU CUERPO -->
+
+<section id="lanzamiento">
+
+  <h2 class="titulo-seccion">PRÓXIMO ESTRENO</h2>
+
+  <div class="lanzamiento">
+
+    <span class="disponible">PRÓXIMAMENTE</span>
+
+    <img
+      src="por-tu-cuerpo.png"
+      alt="Portada oficial de Por Tu Cuerpo de Metamorfosis">
+
+    <h3>POR TU CUERPO</h3>
+
+    <p>
+      Metamorfosis presenta un nuevo lanzamiento.
+      Prepárate para descubrir una nueva propuesta musical.
     </p>
-    <div class="linea-dorada"></div>
-  </header>
 
-  <nav>
-    <a href="#inicio">INICIO</a>
-    <a href="#galeria">GALERÍA</a>
-    <a href="#lanzamiento">LANZAMIENTO</a>
-    <a href="#musica">MÚSICA</a>
-    <a href="#redes">REDES</a>
-  </nav>
+    <span class="fecha-estreno">
+      15 DE ENERO DE 2027
+    </span>
 
-  <main>
+    <p>
+      Muy pronto disponible en plataformas digitales.
+    </p>
 
-    <!-- INICIO Y BIOGRAFÍA -->
+  </div>
 
-    <section id="inicio" class="bienvenida">
-      <h2>BIENVENIDO AL UNIVERSO DE METAMORFOSIS</h2>
+</section>
 
-      <p>
-        Bienvenido al espacio oficial de Metamorfosis.
-        Rap conciencia, emociones y realidad. Música que nace
-        de las experiencias, las vivencias y las historias de la calle.
-        Una identidad propia que transforma cada sentimiento en música.
-      </p>
+<!-- TODA LA MÚSICA DISPONIBLE -->
 
-      <h3>MI HISTORIA Y MI ARTE</h3>
+<section id="musica">
 
-      <p>
-        Soy compositor de mis propios temas y de mis letras.
-        También soy productor musical de algunas de mis canciones.
-        Mi música nace de mis experiencias, pensamientos, emociones
-        y de mi manera de ver la vida.
-      </p>
+  <h2 class="titulo-seccion">MI MÚSICA</h2>
 
-      <p>
-        Soy tatuador, barbero y artista plástico en general.
-        Toda mi vida he sido autodidacta en casi todo lo que hago,
-        aprendiendo, experimentando y desarrollando mis habilidades
-        por iniciativa propia.
-      </p>
+  <div class="canciones-grid">
 
-      <p>
-        Me apasiona crear y transformar mis ideas en algo real,
-        ya sea a través de la música, el dibujo, el tatuaje,
-        la barbería o cualquier otra expresión artística.
-        El arte es parte de mi vida y de mi identidad.
-      </p>
-    </section>
-
-    <!-- GALERÍA DEL ARTISTA -->
-
-    <section id="galeria">
-      <h2 class="titulo-seccion">GALERÍA DEL ARTISTA</h2>
-
-      <div class="galeria">
-
-        <div class="galeria-foto" id="galeriaFoto">
-          <img
-            id="imagenArtista"
-            src="para-adornar-el-fondo-de-la-pagina.jpg"
-            alt="Fotografía de Metamorfosis">
-        </div>
-
-        <div class="galeria-controles">
-
-          <button
-            type="button"
-            class="galeria-boton"
-            id="fotoAnterior"
-            aria-label="Fotografía anterior">
-            &#8249;
-          </button>
-
-          <span class="galeria-contador" id="galeriaContador">
-            1 de 4
-          </span>
-
-          <button
-            type="button"
-            class="galeria-boton"
-            id="fotoSiguiente"
-            aria-label="Fotografía siguiente">
-            &#8250;
-          </button>
-
-        </div>
-
-        <div class="galeria-puntos" id="galeriaPuntos">
-          <button class="galeria-punto activo" type="button"
-            aria-label="Ver foto 1"></button>
-          <button class="galeria-punto" type="button"
-            aria-label="Ver foto 2"></button>
-          <button class="galeria-punto" type="button"
-            aria-label="Ver foto 3"></button>
-          <button class="galeria-punto" type="button"
-            aria-label="Ver foto 4"></button>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- NUEVO LANZAMIENTO: GORGOJO -->
-
-    <section id="lanzamiento">
-
-      <h2 class="titulo-seccion">NUEVO LANZAMIENTO</h2>
-
-      <div class="lanzamiento">
-
-        <span class="disponible">YA DISPONIBLE</span>
-
-        <img
-          src="gorgojoportada.jpeg"
-          alt="Portada oficial de Gorgojo de Metamorfosis">
-
-        <h3>GORGOJO</h3>
-
-        <p>
-          Una canción de protesta, ironía y conciencia.
-          Metamorfosis presenta Gorgojo, un tema que expresa
-          una visión crítica sobre la dictadura venezolana
-          y la corrupción policial.
-        </p>
-
-        <p>
-          La música también es una forma de levantar la voz.
-          Escúchalo ahora en Spotify.
-        </p>
-
-        <a class="boton"
-          href="https://open.spotify.com/track/55eBljfpN1ggWJuLnBJA6c"
-          target="_blank" rel="noopener noreferrer">
-          ESCUCHAR GORGOJO EN SPOTIFY
-        </a>
-
-      </div>
-
-    </section>
-
-    <!-- MÚSICA DISPONIBLE -->
-
-    <section id="musica">
-
-      <h2 class="titulo-seccion">MI MÚSICA</h2>
-
-      <div class="canciones-grid">
-
-        <div class="cancion-card">
-          <img src="gorgojoportada.jpeg"
-            alt="Portada de Gorgojo">
-          <h3>Gorgojo</h3>
-          <a href="https://open.spotify.com/track/55eBljfpN1ggWJuLnBJA6c"
-            target="_blank" rel="noopener noreferrer">
-            ESCUCHAR EN SPOTIFY
-          </a>
-        </div>
-
-        <div class="cancion-card">
-          <img src="ojos-bellos.jpeg"
-            alt="Portada de Ojos Bellos">
-          <h3>Ojos Bellos</h3>
-          <a href="https://open.spotify.com/track/5BufG6kl8q5yPLpegXrdyB"
-            target="_blank" rel="noopener noreferrer">
-            ESCUCHAR EN SPOTIFY
-          </a>
-        </div>
-
-        <div class="cancion-card">
-          <img src="file_00000000a44471f5a90b00030674ca54.png"
-            alt="Portada de Streets">
-          <h3>Streets</h3>
-          <a href="https://open.spotify.com/track/7F0GvYyz1vtVBv5LfRuD8B"
-            target="_blank" rel="noopener noreferrer">
-            ESCUCHAR EN SPOTIFY
-          </a>
-        </div>
-
-        <div class="cancion-card">
-          <img src="20250213_125116_661.jpg"
-            alt="Portada de Melancolía">
-          <h3>Melancolía</h3>
-          <a href="https://open.spotify.com/track/598Wp5o75WhZYg8AcblgcO"
-            target="_blank" rel="noopener noreferrer">
-            ESCUCHAR EN SPOTIFY
-          </a>
-        </div>
-
-        <div class="cancion-card">
-          <img src="20240919_155854_983.jpg"
-            alt="Portada de Aprovecha tu partida">
-          <h3>Aprovecha tu partida</h3>
-          <a href="https://open.spotify.com/track/0a5YIKEQbeSIiXy1mdbxfS"
-            target="_blank" rel="noopener noreferrer">
-            ESCUCHAR EN SPOTIFY
-          </a>
-        </div>
-
-        <div class="cancion-card">
-          <img src="20240822_225049_287.jpg"
-            alt="Portada de Sin Casco">
-          <h3>Sin Casco</h3>
-          <a href="https://open.spotify.com/track/75IzDd13WtRXxHhPQjuPK7"
-            target="_blank" rel="noopener noreferrer">
-            ESCUCHAR EN SPOTIFY
-          </a>
-        </div>
-
-        <div class="cancion-card">
-          <img src="20240523_162543_069.jpg"
-            alt="Portada de Niños Acelerados">
-          <h3>Niños Acelerados</h3>
-          <a href="https://open.spotify.com/track/7gQDoBBx5cG0HFbOCExFtX"
-            target="_blank" rel="noopener noreferrer">
-            ESCUCHAR EN SPOTIFY
-          </a>
-        </div>
-
-      </div>
-
-      <div style="text-align:center; margin-top:30px;">
-
-        <a class="boton"
-          href="https://open.spotify.com/artist/64k1DjjClkLbkeYwxROdtv"
-          target="_blank" rel="noopener noreferrer">
-          VER PERFIL DE SPOTIFY
-        </a>
-
-      </div>
-
-    </section>
-
-    <!-- REDES SOCIALES -->
-
-    <section id="redes" class="redes">
-
-      <h2 class="titulo-seccion">SÍGUEME</h2>
-
-      <p>
-        Conecta con Metamorfosis y descubre nuevos lanzamientos,
-        música y contenido.
-      </p>
-
-      <a href="https://www.instagram.com/metamorfosis_1998/"
-        target="_blank" rel="noopener noreferrer">
-        INSTAGRAM
+    <div class="cancion-card">
+      <img src="gorgojoportada.jpeg" alt="Portada de Gorgojo">
+      <h3>Gorgojo</h3>
+      <a href="https://open.spotify.com/track/55eBljfpN1ggWJuLnBJA6c"
+      target="_blank" rel="noopener noreferrer">
+        ESCUCHAR EN SPOTIFY
       </a>
+    </div>
 
-      <a href="https://www.tiktok.com/@metamorfosis1998"
-        target="_blank" rel="noopener noreferrer">
-        TIKTOK
+    <div class="cancion-card">
+      <img src="ojos-bellos.jpeg" alt="Portada de Ojos Bellos">
+      <h3>Ojos Bellos</h3>
+      <a href="https://open.spotify.com/track/5BufG6kl8q5yPLpegXrdyB"
+      target="_blank" rel="noopener noreferrer">
+        ESCUCHAR EN SPOTIFY
       </a>
+    </div>
 
-      <a href="https://www.facebook.com/share/1V2AJr9BsS/"
-        target="_blank" rel="noopener noreferrer">
-        FACEBOOK
+    <div class="cancion-card">
+      <img src="file_00000000a44471f5a90b00030674ca54.png"
+      alt="Portada de Streets">
+      <h3>Streets</h3>
+      <a href="https://open.spotify.com/track/7F0GvYyz1vtVBv5LfRuD8B"
+      target="_blank" rel="noopener noreferrer">
+        ESCUCHAR EN SPOTIFY
       </a>
+    </div>
 
-      <a href="https://youtube.com/@metamorfosis1998"
-        target="_blank" rel="noopener noreferrer">
-        YOUTUBE
+    <div class="cancion-card">
+      <img src="20250213_125116_661.jpg"
+      alt="Portada de Melancolía">
+      <h3>Melancolía</h3>
+      <a href="https://open.spotify.com/track/598Wp5o75WhZYg8AcblgcO"
+      target="_blank" rel="noopener noreferrer">
+        ESCUCHAR EN SPOTIFY
       </a>
+    </div>
 
-      <a href="https://open.spotify.com/artist/64k1DjjClkLbkeYwxROdtv"
-        target="_blank" rel="noopener noreferrer">
-        SPOTIFY
+    <div class="cancion-card">
+      <img src="20240919_155854_983.jpg"
+      alt="Portada de Aprovecha tu partida">
+      <h3>Aprovecha tu partida</h3>
+      <a href="https://open.spotify.com/track/0a5YIKEQbeSIiXy1mdbxfS"
+      target="_blank" rel="noopener noreferrer">
+        ESCUCHAR EN SPOTIFY
       </a>
+    </div>
 
-    </section>
+    <div class="cancion-card">
+      <img src="20240822_225049_287.jpg"
+      alt="Portada de Sin Casco">
+      <h3>Sin Casco</h3>
+      <a href="https://open.spotify.com/track/75IzDd13WtRXxHhPQjuPK7"
+      target="_blank" rel="noopener noreferrer">
+        ESCUCHAR EN SPOTIFY
+      </a>
+    </div>
 
-  </main>
+    <div class="cancion-card">
+      <img src="20240523_162543_069.jpg"
+      alt="Portada de Niños Acelerados">
+      <h3>Niños Acelerados</h3>
+      <a href="https://open.spotify.com/track/7gQDoBBx5cG0HFbOCExFtX"
+      target="_blank" rel="noopener noreferrer">
+        ESCUCHAR EN SPOTIFY
+      </a>
+    </div>
 
-  <footer>
-    © 2026 <strong>METAMORFOSIS</strong> · Todos los derechos reservados.
-  </footer>
+  </div>
 
-  <!-- FUNCIONAMIENTO DE LA GALERÍA -->
+  <div style="text-align:center;margin-top:30px;">
+    <a class="boton"
+    href="https://open.spotify.com/artist/64k1DjjClkLbkeYwxROdtv"
+    target="_blank" rel="noopener noreferrer">
+      VER PERFIL DE SPOTIFY
+    </a>
+  </div>
 
-  <script>
+</section>
 
-    const fotosArtista = [
-      {
-        src: "para-adornar-el-fondo-de-la-pagina.jpg",
-        alt: "Metamorfosis con gorro, mirando hacia abajo"
-      },
-      {
-        src: "foto-para-adornar-la-pagina.jpg",
-        alt: "Metamorfosis con gorro, mirando de frente"
-      },
-      {
-        src: "foto-para-la-pagina.jpg",
-        alt: "Metamorfosis con guantes negros"
-      },
-      {
-        src: "portadapatalapaginaweb.webp",
-        alt: "Retrato de Metamorfosis en blanco y negro"
-      }
-    ];
+<!-- REDES SOCIALES -->
 
-    let fotoActual = 0;
+<section id="redes" class="redes">
 
-    const imagen = document.getElementById("imagenArtista");
-    const contador = document.getElementById("galeriaContador");
-    const puntos = document.querySelectorAll(".galeria-punto");
+  <h2 class="titulo-seccion">SÍGUEME</h2>
 
-    function mostrarFoto(indice) {
+  <p>
+    Conecta con Metamorfosis y descubre nuevos lanzamientos,
+    música y contenido.
+  </p>
 
-      fotoActual =
-        (indice + fotosArtista.length) % fotosArtista.length;
+  <a href="https://www.instagram.com/metamorfosis_1998/"
+  target="_blank" rel="noopener noreferrer">
+    INSTAGRAM
+  </a>
 
-      imagen.src = fotosArtista[fotoActual].src;
-      imagen.alt = fotosArtista[fotoActual].alt;
+  <a href="https://www.tiktok.com/@metamorfosis1998"
+  target="_blank" rel="noopener noreferrer">
+    TIKTOK
+  </a>
 
-      contador.textContent =
-        (fotoActual + 1) + " de " + fotosArtista.length;
+  <a href="https://www.facebook.com/share/1V2AJr9BsS/"
+  target="_blank" rel="noopener noreferrer">
+    FACEBOOK
+  </a>
 
-      puntos.forEach((punto, i) => {
-        punto.classList.toggle("activo", i === fotoActual);
-      });
+  <a href="https://youtube.com/@metamorfosis1998"
+  target="_blank" rel="noopener noreferrer">
+    YOUTUBE
+  </a>
 
+  <a href="https://open.spotify.com/artist/64k1DjjClkLbkeYwxROdtv"
+  target="_blank" rel="noopener noreferrer">
+    SPOTIFY
+  </a>
+
+</section>
+
+</main>
+
+<footer>
+  © 2026 <strong>METAMORFOSIS</strong> · Todos los derechos reservados.
+</footer>
+
+<!-- FUNCIONAMIENTO DE LA GALERÍA -->
+
+<script>
+
+const fotosArtista = [
+  {
+    src:"para-adornar-el-fondo-de-la-pagina.jpg",
+    alt:"Metamorfosis con gorro, mirando hacia abajo"
+  },
+  {
+    src:"foto-para-adornar-la-pagina.jpg",
+    alt:"Metamorfosis con gorro, mirando de frente"
+  },
+  {
+    src:"foto-para-la-pagina.jpg",
+    alt:"Metamorfosis con guantes negros"
+  },
+  {
+    src:"portadapatalapaginaweb.webp",
+    alt:"Retrato de Metamorfosis en blanco y negro"
+  }
+];
+
+let fotoActual=0;
+
+const imagen=document.getElementById("imagenArtista");
+const contador=document.getElementById("galeriaContador");
+const puntos=document.querySelectorAll(".galeria-punto");
+
+function mostrarFoto(indice) {
+
+  fotoActual=(indice+fotosArtista.length)%fotosArtista.length;
+
+  imagen.src=fotosArtista[fotoActual].src;
+  imagen.alt=fotosArtista[fotoActual].alt;
+
+  contador.textContent=
+  (fotoActual+1)+" de "+fotosArtista.length;
+
+  puntos.forEach((punto,i)=>{
+    punto.classList.toggle("activo",i===fotoActual);
+  });
+}
+
+document.getElementById("fotoAnterior")
+.addEventListener("click",()=>{
+  mostrarFoto(fotoActual-1);
+});
+
+document.getElementById("fotoSiguiente")
+.addEventListener("click",()=>{
+  mostrarFoto(fotoActual+1);
+});
+
+puntos.forEach((punto,i)=>{
+  punto.addEventListener("click",()=>{
+    mostrarFoto(i);
+  });
+});
+
+/* DESLIZAR CON EL DEDO */
+
+const zonaGaleria=document.getElementById("galeriaFoto");
+
+let inicioX=0;
+let inicioY=0;
+
+zonaGaleria.addEventListener("touchstart",(evento)=>{
+  inicioX=evento.changedTouches[0].screenX;
+  inicioY=evento.changedTouches[0].screenY;
+},{passive:true});
+
+zonaGaleria.addEventListener("touchend",(evento)=>{
+
+  const finalX=evento.changedTouches[0].screenX;
+  const finalY=evento.changedTouches[0].screenY;
+
+  const diferenciaX=finalX-inicioX;
+  const diferenciaY=finalY-inicioY;
+
+  if(Math.abs(diferenciaX)>45 &&
+     Math.abs(diferenciaX)>Math.abs(diferenciaY)) {
+
+    if(diferenciaX<0) {
+      mostrarFoto(fotoActual+1);
+    } else {
+      mostrarFoto(fotoActual-1);
     }
+  }
+},{passive:true});
 
-    document.getElementById("fotoAnterior")
-      .addEventListener("click", () => {
-        mostrarFoto(fotoActual - 1);
-      });
-
-    document.getElementById("fotoSiguiente")
-      .addEventListener("click", () => {
-        mostrarFoto(fotoActual + 1);
-      });
-
-    puntos.forEach((punto, i) => {
-      punto.addEventListener("click", () => {
-        mostrarFoto(i);
-      });
-    });
-
-    /* DESLIZAR CON EL DEDO */
-
-    const zonaGaleria = document.getElementById("galeriaFoto");
-
-    let inicioX = 0;
-    let inicioY = 0;
-
-    zonaGaleria.addEventListener("touchstart", (evento) => {
-
-      inicioX = evento.changedTouches[0].screenX;
-      inicioY = evento.changedTouches[0].screenY;
-
-    }, { passive: true });
-
-    zonaGaleria.addEventListener("touchend", (evento) => {
-
-      const finalX = evento.changedTouches[0].screenX;
-      const finalY = evento.changedTouches[0].screenY;
-
-      const diferenciaX = finalX - inicioX;
-      const diferenciaY = finalY - inicioY;
-
-      if (Math.abs(diferenciaX) > 45 &&
-          Math.abs(diferenciaX) > Math.abs(diferenciaY)) {
-
-        if (diferenciaX < 0) {
-          mostrarFoto(fotoActual + 1);
-        } else {
-          mostrarFoto(fotoActual - 1);
-        }
-
-      }
-
-    }, { passive: true });
-
-  </script>
+</script>
 
 </body>
 </html>
-;
